@@ -33,7 +33,7 @@ class BeutifierTest extends TestCase
 {
     public function testBeautify()
     {
-        Beautifier::getInstance()->addIgnore(array('ME', 'YOU'));
+        Beautifier::getInstance()->addIgnore(['ME', 'YOU',  'MTs']);
         $this->assertEquals('Beautify Me',
             Beautifier::beautify('BEAUTIFY me'),
             'Beautify should beautify each word');
@@ -49,8 +49,8 @@ class BeutifierTest extends TestCase
         $this->assertEquals('Sekolah Dasar (SD) Insan Mulia',
             Beautifier::beautify('sekolah dasar (sd) insan mulia', Beautifier::IGNORE_ABBREVIATION | Beautifier::ABBREVIATION_TOUPPER),
             'Beautify should honour abbreviation');
-        $this->assertEquals('Beautify ME And YOU',
-            Beautifier::beautify('BEAUTIFY me and YOU', Beautifier::IGNORE_INLIST),
+        $this->assertEquals('MTs. Darun Najah',
+            Beautifier::beautify('MTS. darun Najah', Beautifier::IGNORE_INLIST),
             'Beautify should ignore if text is in exception');
         $this->assertEquals('Beautify ME And YOU Xx',
             Beautifier::beautify('BEAUTIFY Me and You Xx', Beautifier::IGNORE_INLIST | Beautifier::IGNORE_ROMAN),

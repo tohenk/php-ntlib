@@ -46,7 +46,7 @@ class Beautifier
     protected $flags = self::IGNORE_NONE;
 
     /** @var string */
-    protected $delimeters = ' /-()';
+    protected $delimeters = ' ./-()';
 
     /** @var string[] */
     protected $ignores = [];
