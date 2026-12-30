@@ -127,7 +127,7 @@ class Roman
                     return false;
                 }
                 // Check order, must be higher to lower, except itermediate between second and first
-                if (is_integer($lastIndex)) {
+                if (is_int($lastIndex)) {
                     if ($index > $lastIndex) {
                         if ($lastMatch > 1) {
                             return false;
